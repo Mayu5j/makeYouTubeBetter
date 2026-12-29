@@ -1,0 +1,60 @@
+/* ==========================================================================
+   YouTube Clean Feed — правила скрытия.
+   Все правила включаются атрибутами на <html>, которые выставляет state.js.
+   ========================================================================== */
+
+/* --- Shorts: пункт в левой панели (развёрнутой и свёрнутой) --------------- */
+html[data-ytx="on"][data-ytx-shorts-guide="on"] ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html[data-ytx="on"][data-ytx-shorts-guide="on"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytx="on"][data-ytx-shorts-guide="on"] yt-guide-entry-renderer:has(a[href^="/shorts"]),
+html[data-ytx="on"][data-ytx-shorts-guide="on"] yt-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytx="on"][data-ytx-shorts-guide="on"] ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+html[data-ytx="on"][data-ytx-shorts-guide="on"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytx="on"][data-ytx-shorts-guide="on"] ytd-mini-guide-entry-renderer:has([aria-label="Shorts"]),
+html[data-ytx="on"][data-ytx-shorts-guide="on"] ytd-mini-guide-entry-renderer[aria-label="Shorts"] {
+  display: none !important;
+}
+
+/* --- Shorts: полки в лентах (главная и подписки) --------------------------- */
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-shelf-renderer[is-shorts],
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-reel-shelf-renderer,
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) grid-shelf-view-model:has(yt-shorts-lockup-view-model),
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytm-shorts-lockup-view-model-v2,
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytm-shorts-lockup-view-model,
+html[data-ytx="on"][data-ytx-shorts-home="on"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) yt-shorts-lockup-view-model {
+  display: none !important;
+}
+
+/* --- Shorts: результаты поиска -------------------------------------------- */
+/* Актуальная разметка — ytd-search, старая — ytd-browse[page-subtype="search"]. */
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) ytd-video-renderer:has(a#thumbnail[href^="/shorts"]),
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) ytd-rich-item-renderer:has(a#thumbnail[href^="/shorts"]),
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) ytd-grid-video-renderer:has(a#thumbnail[href^="/shorts"]),
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) yt-lockup-view-model:has(a[href^="/shorts"]),
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) ytd-reel-shelf-renderer,
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) grid-shelf-view-model:has(:is(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, yt-shorts-lockup-view-model)),
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) ytm-shorts-lockup-view-model-v2,
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) ytm-shorts-lockup-view-model,
+html[data-ytx="on"][data-ytx-shorts-search="on"] :is(ytd-search, ytd-browse[page-subtype="search"]) yt-shorts-lockup-view-model {
+  display: none !important;
+}
+
+/* --- Главная: лента рекомендаций и чипы-фильтры --------------------------- */
+html[data-ytx="on"][data-ytx-home-feed="off"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html[data-ytx="on"][data-ytx-home-feed="off"] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer {
+  display: none !important;
+}
+
+/* --- Страница просмотра: блок рекомендованных справа ---------------------- */
+html[data-ytx="on"][data-ytx-watch-related="on"] ytd-watch-flexy #related {
+  display: none !important;
+}
+
+/* Небольшая страховка: не показываем пустые контейнеры рекомендаций. */
+html[data-ytx="on"][data-ytx-watch-related="on"] ytd-watch-flexy #secondary #related:empty {
+  display: none !important;
+}
